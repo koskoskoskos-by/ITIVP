@@ -1,0 +1,59 @@
+### 
+GET http://localhost:3000/customers
+
+### 
+GET http://localhost:3000/customers?phone=+79991234567
+
+### 
+GET http://localhost:3000/customers/2
+
+### 
+POST http://localhost:3000/customers
+Content-Type: application/json
+
+{
+    "name": "Петр Петров",
+    "phone": "+79990001122",
+    "cardNumber": "0003",
+    "bonusBalance": 100,
+    "tier": "Standard"
+}
+
+### 
+POST http://localhost:3000/customers/1/bonuses/add
+Content-Type: application/json
+
+{
+    "amount": 50
+}
+
+### 
+POST http://localhost:3000/customers/1/bonuses/spend
+Content-Type: application/json
+
+{
+    "amount": 100
+}
+
+### 
+POST http://localhost:3000/customers/1/bonuses/spend
+Content-Type: application/json
+
+{
+    "amount": 9999
+}
+
+### 
+DELETE http://localhost:3000/customers/2
+
+### 
+PUT http://localhost:3000/customers/1
+Content-Type: application/json
+
+{
+    "name": "Иван Иванов",
+    "phone": "+375298888888",
+    "cardNumber": "0001",
+    "bonusBalance": 300,
+    "tier": "Gold"
+}
