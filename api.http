@@ -1,26 +1,65 @@
 ### 
-GET http://localhost:3000/customers
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiY0BleGFtcGxlLmNvbSIsImlhdCI6MTc5MTk4OTU4MiwiZXhwIjoxNzkxOTkzMTgyfQ.6CKs48MvIJnh6Ari6-7XCoT62lzglvgR2k1UZKzSo8k
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImlhdCI6MTc5MDc2MzY2NSwiZXhwIjoxNzkwNzY3MjY1fQ.RvA7LNxlk-AlaYouAyUg5gvP3fvrN1s9USc-Qhm6h94
 
-### 
-GET http://localhost:3000/customers?phone=+79991234567
-
-### 
-GET http://localhost:3000/customers/2
-
-### 
-POST http://localhost:3000/customers
+### Регистрация клиента программы лояльности
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "name": "Петр Петров",
-    "phone": "+79990001122",
-    "cardNumber": "0003",
-    "bonusBalance": 100,
-    "tier": "Standard"
+    "email": "e@example.com",
+    "password": "TesPassword123!"
+}
+
+### Вход
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "e@example.com",
+  "password": "TesPassword123!"
+}
+
+### Профиль и привязанная карта лояльности
+GET {{baseUrl}}/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImlhdCI6MTc5MDc2MzY2NSwiZXhwIjoxNzkwNzY3MjY1fQ.RvA7LNxlk-AlaYouAyUg5gvP3fvrN1s9USc-Qhm6h94
+### Привязать существующую карту к аккаунту (только admin)
+PUT {{baseUrl}}/customers/11/account
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImlhdCI6MTc5MDc2MzY2NSwiZXhwIjoxNzkwNzY3MjY1fQ.RvA7LNxlk-AlaYouAyUg5gvP3fvrN1s9USc-Qhm6h94
+Content-Type: application/json
+
+{
+  "userId": 1
+}
+###
+GET http://localhost:3000/customers
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImlhdCI6MTc5MDc2MzY2NSwiZXhwIjoxNzkwNzY3MjY1fQ.RvA7LNxlk-AlaYouAyUg5gvP3fvrN1s9USc-Qhm6h94
+
+### 
+GET http://localhost:3000/customers?phone=+79991234567
+Authorization: Bearer {{adminToken}}
+
+### 
+GET http://localhost:3000/customers/2
+Authorization: Bearer {{token}}
+
+### 
+POST http://localhost:3000/customers
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsImlhdCI6MTc5MDc2MzY2NSwiZXhwIjoxNzkwNzY3MjY1fQ.RvA7LNxlk-AlaYouAyUg5gvP3fvrN1s9USc-Qhm6h94
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов",
+  "phone": "+79990001122",
+  "cardNumber": "0010",
+  "bonusBalance": 100,
+  "tier": "Standard"
 }
 
 ### 
 POST http://localhost:3000/customers/1/bonuses/add
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {
@@ -29,6 +68,7 @@ Content-Type: application/json
 
 ### 
 POST http://localhost:3000/customers/1/bonuses/spend
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJjdXN0b21lckBleGFtcGxlLmNvbSIsImlhdCI6MTc5MDc2MzIwMywiZXhwIjoxNzkwNzY2ODAzfQ.uewISx5x8HomFvN5l6ZQMGBJB68ujKNdRtG3lqtw6Co
 Content-Type: application/json
 
 {
@@ -37,6 +77,7 @@ Content-Type: application/json
 
 ### 
 POST http://localhost:3000/customers/1/bonuses/spend
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -45,9 +86,11 @@ Content-Type: application/json
 
 ### 
 DELETE http://localhost:3000/customers/2
+Authorization: Bearer {{token}}
 
 ### 
 PUT http://localhost:3000/customers/1
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {
@@ -57,3 +100,99 @@ Content-Type: application/json
     "bonusBalance": 300,
     "tier": "Gold"
 }
+
+### MongoDB API (отдельный сервер на порту 3001)
+@mongoBaseUrl = http://localhost:3001
+@mongoToken = paste-token-here
+
+### Регистрация пользователя MongoDB API
+POST {{mongoBaseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "mongo@example.com",
+  "password": "ChangeThisPassword123!"
+}
+
+### Вход (скопируйте token из ответа)
+POST {{mongoBaseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "mongo@example.com",
+  "password": "ChangeThisPassword123!"
+}
+
+### Проверка API и соединения с MongoDB
+GET {{mongoBaseUrl}}/health
+
+### Профиль и связанная карта
+GET {{mongoBaseUrl}}/profile
+Authorization: Bearer {{mongoToken}}
+
+### Список клиентов (только admin); также доступны ?search=... и ?cardNumber=0001
+GET {{mongoBaseUrl}}/customers
+Authorization: Bearer {{mongoToken}}
+
+### Создать клиента (только admin)
+POST {{mongoBaseUrl}}/customers
+Authorization: Bearer {{mongoToken}}
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов",
+  "phone": "+375291234567",
+  "cardNumber": "0010",
+  "bonusBalance": 100,
+  "tier": "Standard"
+}
+
+### Получить клиента; подставьте его _id из ответа POST
+GET {{mongoBaseUrl}}/customers/PASTE_CUSTOMER_OBJECT_ID
+Authorization: Bearer {{mongoToken}}
+
+### Изменить клиента целиком (только admin)
+PUT {{mongoBaseUrl}}/customers/PASTE_CUSTOMER_OBJECT_ID
+Authorization: Bearer {{mongoToken}}
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов",
+  "phone": "+375298888888",
+  "cardNumber": "0010",
+  "bonusBalance": 300,
+  "tier": "Gold"
+}
+
+### Начислить бонусы (только admin); операция добавится во вложенный массив
+POST {{mongoBaseUrl}}/customers/PASTE_CUSTOMER_OBJECT_ID/bonuses/add
+Authorization: Bearer {{mongoToken}}
+Content-Type: application/json
+
+{
+  "amount": 50,
+  "note": "Покупка"
+}
+
+### Списать бонусы (admin или владелец привязанной карты)
+POST {{mongoBaseUrl}}/customers/PASTE_CUSTOMER_OBJECT_ID/bonuses/spend
+Authorization: Bearer {{mongoToken}}
+Content-Type: application/json
+
+{
+  "amount": 25,
+  "note": "Скидка"
+}
+
+### Привязать карту к аккаунту (только admin; userId — ObjectId пользователя)
+PUT {{mongoBaseUrl}}/customers/PASTE_CUSTOMER_OBJECT_ID/account
+Authorization: Bearer {{mongoToken}}
+Content-Type: application/json
+
+{
+  "userId": "PASTE_USER_OBJECT_ID"
+}
+
+### Удалить клиента; ответ содержит удалённый документ (только admin)
+DELETE {{mongoBaseUrl}}/customers/PASTE_CUSTOMER_OBJECT_ID
+Authorization: Bearer {{mongoToken}}

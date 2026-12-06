@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Демонстрационное приложение программы лояльности">
+    <title><%= title %> — Лояльность</title>
+    <link rel="stylesheet" href="/css/loyalty.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Лояльность</a>
+        <nav aria-label="Основная навигация">
+            <a href="/">Клиенты</a>
+            <a href="/add<%= user.isAuthorized ? '?auth=1' : '' %>">Добавить</a>
+        </nav>
+        <span class="user-label"><%= user.name %></span>
+    </header>
+    <main class="container">

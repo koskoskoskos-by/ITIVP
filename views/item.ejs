@@ -1,0 +1,14 @@
+<%- include('layout', { title, user }) %>
+<a class="back-link" href="/">← Ко всем клиентам</a>
+<section class="detail-card">
+    <p class="eyebrow">Карта лояльности №<%= customer.id %></p>
+    <h1><%= customer.name %></h1>
+    <dl class="details">
+        <div><dt>Телефон</dt><dd><%= customer.phone %></dd></div>
+        <div><dt>Номер карты</dt><dd><%= customer.cardNumber %></dd></div>
+        <div><dt>Бонусный баланс</dt><dd><%= customer.bonusBalance %></dd></div>
+        <div><dt>Уровень</dt><dd><span class="badge"><%= customer.tier %></span></dd></div>
+        <div><dt>Время создания записи</dt><dd><time datetime="<%= new Date(customer.createdAt).toISOString() %>"><%= new Date(customer.createdAt).toISOString() %></time></dd></div>
+    </dl>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,338 @@
+### MongoDB API: сценарий проверки в VS Code REST Client
+### Перед началом:
+### 1. Запустите сервер: npm run dev:mongo
+### 2. Проверьте подключение запросом Health ниже.
+### 3. Нажмите Send Request над запросами по порядку.
+### REST Client автоматически возьмёт token и ObjectId из ответов регистрации,
+### входа и создания клиента. Никаких паролей БД или JWT в этот файл не добавляйте.
+
+@baseUrl = http://localhost:3001
+@email = student@example.com
+@password = ChangeThisPassword123!
+@token = {{login.response.body.$.token}}
+@customerId = {{createCustomer.response.body.$._id}}
+@customerEmail = customer@example.com
+@customerPassword = CustomerPass123!
+@customerToken = {{customerLogin.response.body.$.token}}
+@existingCardNumber = 0010
+@existingCardPhone = +375291234567
+### Для уже созданного клиента скопируйте его _id из Atlas/ответа POST и вставьте ниже.
+@existingCustomerId = 6af35c67f75af0d7d18b9f46
+
+### 1. Проверить, что API запущен и подключён к MongoDB
+GET {{baseUrl}}/health
+Accept: application/json
+
+### 2. Зарегистрировать пользователя (один раз)
+### Если такой email уже зарегистрирован, пропустите этот запрос и выполните Login.
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 3. Назначить себе роль admin для проверки CRUD (один раз)
+### Перед этим выполните Register. В MongoDB Atlas откройте Data Explorer,
+### базу loyalty, коллекцию users, найдите документ по email и измените role
+### с customer на admin. Либо выполните в mongosh, подключённом к базе loyalty:
+### db.users.updateOne({ email: "student@example.com" }, { $set: { role: "admin" } })
+### Это комментарий-инструкция, отправлять его как HTTP-запрос не нужно.
+
+### 4. Войти. Токен автоматически используется в следующих запросах.
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 5. Посмотреть профиль и связанную карту (пока карты нет, loyaltyAccount будет null)
+GET {{baseUrl}}/profile
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6. Получить список клиентов (только admin)
+GET {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7. Создать непривязанную карту (только admin; покупатель привяжет её сам)
+### Ответ содержит _id; он автоматически используется ниже как customerId.
+# @name createCustomer
+POST {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов",
+  "phone": "+375291234567",
+  "cardNumber": "0010",
+  "bonusBalance": 100
+}
+
+### Дополнительные тестовые клиенты (отправляйте каждый запрос отдельно)
+### Если номер карты уже существует, замените его на другой четырёхзначный.
+# @name createCustomer2
+POST {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Анна Смирнова",
+  "phone": "+375291112233",
+  "cardNumber": "0011",
+  "bonusBalance": 250
+}
+
+###
+# @name createCustomer3
+POST {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Дмитрий Козлов",
+  "phone": "+375293334455",
+  "cardNumber": "0012",
+  "bonusBalance": 520
+}
+
+###
+# @name createCustomer4
+POST {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Мария Новикова",
+  "phone": "+375297778899",
+  "cardNumber": "0013",
+  "bonusBalance": 0
+}
+
+###
+# @name createCustomer5
+POST {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Александр Петров",
+  "phone": "+375295556677",
+  "cardNumber": "0014",
+  "bonusBalance": 1250
+}
+
+###
+# @name createCustomer6
+POST {{baseUrl}}/customers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Елена Васильева",
+  "phone": "+375296667788",
+  "cardNumber": "0015",
+  "bonusBalance": 75
+}
+
+### Создать вложенные документы истории для тестовых карт
+### Выполняйте каждый запрос один раз: он начислит бонусы и добавит запись
+### в массив bonusTransactions у соответствующего клиента.
+### Эти шесть запросов используют ID из ответов именованных запросов createCustomer*.
+### Если клиентов вы создали раньше или в другом файле, используйте ручной запрос
+### ниже с @existingCustomerId вместо них.
+POST {{baseUrl}}/customers/{{createCustomer.response.body.$._id}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+### Начислить приветственные бонусы уже существующему клиенту вручную
+### Скопируйте значение _id (24 шестнадцатеричных символа) из документа customers
+### в Atlas Data Explorer и замените PASTE_EXISTING_CUSTOMER_OBJECT_ID выше.
+POST {{baseUrl}}/customers/{{existingCustomerId}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+###
+POST {{baseUrl}}/customers/{{createCustomer2.response.body.$._id}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+###
+POST {{baseUrl}}/customers/{{createCustomer3.response.body.$._id}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+###
+POST {{baseUrl}}/customers/{{createCustomer4.response.body.$._id}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+###
+POST {{baseUrl}}/customers/{{createCustomer5.response.body.$._id}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+###
+POST {{baseUrl}}/customers/{{createCustomer6.response.body.$._id}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 10,
+  "note": "Приветственные бонусы"
+}
+
+### 8. Получить созданного клиента по ObjectId
+GET {{baseUrl}}/customers/{{customerId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 9. Найти клиента по номеру карты
+GET {{baseUrl}}/customers?cardNumber=0010
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 10. Изменить данные клиента (PUT заменяет редактируемые поля целиком)
+PUT {{baseUrl}}/customers/{{customerId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов",
+  "phone": "+375298888888",
+  "cardNumber": "0010",
+  "bonusBalance": 100
+}
+
+### 11. Начислить бонусы (только admin)
+### Баланс обновится, а запись появится во вложенном массиве bonusTransactions.
+POST {{baseUrl}}/customers/{{customerId}}/bonuses/add
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 50,
+  "note": "Покупка"
+}
+
+### 12. Ручное списание (только admin; обычная оплата баллами проводится при покупке)
+POST {{baseUrl}}/customers/{{customerId}}/bonuses/spend
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 25,
+  "note": "Скидка"
+}
+
+### 13. Показать результат: баланс и вложенный массив истории бонусов
+GET {{baseUrl}}/customers/{{customerId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 14. Получить сохранённые правила уровней (доступно без авторизации)
+GET {{baseUrl}}/tiers
+Accept: application/json
+
+### 15. Зарегистрировать покупку (только admin)
+### receiptId должен быть уникальным для каждого чека; повторный запрос будет отклонён.
+POST {{baseUrl}}/customers/{{customerId}}/purchases
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "receiptId": "receipt-2026-001",
+  "amount": 120.50,
+  "bonusesToSpend": 5
+}
+
+### 16. Добавить новый уровень (только admin; порог не должен повторяться)
+POST {{baseUrl}}/tiers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Diamond",
+  "minSpend": 50000,
+  "cashbackRate": 7,
+  "maxRedemptionPercent": 75,
+  "pointsExpireDays": 730,
+  "active": true
+}
+
+### 17. Зарегистрировать отдельный аккаунт покупателя для привязки (один раз)
+# @name customerRegister
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{customerPassword}}"
+}
+
+### Если аккаунт уже существует, пропустите регистрацию и выполните Login.
+# @name customerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{customerPassword}}"
+}
+
+### 18. Покупатель сам привязывает карту по номеру и сохранённому телефону
+POST {{baseUrl}}/customers/claim
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "cardNumber": "{{existingCardNumber}}",
+  "phone": "{{existingCardPhone}}"
+}
+
+### 19. Проверить профиль покупателя: теперь должна отображаться loyaltyAccount
+GET {{baseUrl}}/profile
+Authorization: Bearer {{customerToken}}
+Accept: application/json
+
+### 20. Удалить тестовую карту (только admin; выполните в самом конце)
+### Ответ содержит удалённый документ. После удаления запросы к customerId дадут 404.
+DELETE {{baseUrl}}/customers/{{customerId}}
+Authorization: Bearer {{token}}
+Accept: application/json

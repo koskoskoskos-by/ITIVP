@@ -1,0 +1,35 @@
+<%- include('layout', { title, user }) %>
+<a class="back-link" href="/">← Ко всем клиентам</a>
+<section class="form-card">
+    <p class="eyebrow">Новая запись</p>
+    <h1>Добавить клиента</h1>
+    <p class="muted">Все поля обязательны. Новая карта будет сохранена в PostgreSQL.</p>
+
+    <% if (error) { %>
+        <p class="form-error" role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/add<%= user.isAuthorized ? '?auth=1' : '' %>" method="post">
+        <label for="name">Имя клиента</label>
+        <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required value="<%= values.name %>">
+
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+375 29 123-45-67" pattern="\+375(?:[ ()-]?\d){9}" title="Номер Беларуси: +375 и 9 цифр, например +375 29 123-45-67" required value="<%= values.phone %>">
+
+        <label for="cardNumber">Номер карты</label>
+        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" minlength="4" maxlength="4" pattern="[0-9]{4}" placeholder="0001" title="Введите ровно 4 цифры, например 0001" required value="<%= values.cardNumber %>">
+
+        <label for="bonusBalance">Бонусный баланс</label>
+        <input id="bonusBalance" name="bonusBalance" type="number" min="0" max="1000000000" step="1" required value="<%= values.bonusBalance %>">
+
+        <label for="tier">Уровень программы</label>
+        <select id="tier" name="tier" required>
+            <% tiers.forEach((tier) => { %>
+                <option value="<%= tier %>" <%= values.tier === tier ? 'selected' : '' %>><%= tier %></option>
+            <% }); %>
+        </select>
+
+        <button class="button" type="submit">Сохранить клиента</button>
+    </form>
+</section>
+<%- include('partials/footer') %>

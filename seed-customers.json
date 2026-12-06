@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Алина Петрова",
+    "phone": "+375000000001",
+    "cardNumber": "9001",
+    "bonusBalance": 0,
+    "totalSpend": 0,
+    "tier": "Bronze",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Иван Сидоров",
+    "phone": "+375000000002",
+    "cardNumber": "9002",
+    "bonusBalance": 20,
+    "totalSpend": 125.5,
+    "tier": "Bronze",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Мария Коваленко",
+    "phone": "+375000000003",
+    "cardNumber": "9003",
+    "bonusBalance": 45,
+    "totalSpend": 300,
+    "tier": "Bronze",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Павел Смирнов",
+    "phone": "+375000000004",
+    "cardNumber": "9004",
+    "bonusBalance": 50,
+    "totalSpend": 499.99,
+    "tier": "Bronze",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Ольга Иванова",
+    "phone": "+375000000005",
+    "cardNumber": "9005",
+    "bonusBalance": 60,
+    "totalSpend": 500,
+    "tier": "Silver",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Дмитрий Новик",
+    "phone": "+375000000006",
+    "cardNumber": "9006",
+    "bonusBalance": 90,
+    "totalSpend": 750,
+    "tier": "Silver",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Анна Козлова",
+    "phone": "+375000000007",
+    "cardNumber": "9007",
+    "bonusBalance": 150,
+    "totalSpend": 1200,
+    "tier": "Silver",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Максим Орлов",
+    "phone": "+375000000008",
+    "cardNumber": "9008",
+    "bonusBalance": 240,
+    "totalSpend": 2499.99,
+    "tier": "Silver",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Елена Мороз",
+    "phone": "+375000000009",
+    "cardNumber": "9009",
+    "bonusBalance": 300,
+    "totalSpend": 2500,
+    "tier": "Gold",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Артём Волков",
+    "phone": "+375000000010",
+    "cardNumber": "9010",
+    "bonusBalance": 340,
+    "totalSpend": 3200,
+    "tier": "Gold",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "София Лебедева",
+    "phone": "+375000000011",
+    "cardNumber": "9011",
+    "bonusBalance": 420,
+    "totalSpend": 4800,
+    "tier": "Gold",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Кирилл Павлов",
+    "phone": "+375000000012",
+    "cardNumber": "9012",
+    "bonusBalance": 800,
+    "totalSpend": 9999.99,
+    "tier": "Gold",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Виктория Соколова",
+    "phone": "+375000000013",
+    "cardNumber": "9013",
+    "bonusBalance": 1000,
+    "totalSpend": 10000,
+    "tier": "Platinum",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Николай Фёдоров",
+    "phone": "+375000000014",
+    "cardNumber": "9014",
+    "bonusBalance": 1250,
+    "totalSpend": 12500,
+    "tier": "Platinum",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Дарья Белова",
+    "phone": "+375000000015",
+    "cardNumber": "9015",
+    "bonusBalance": 1700,
+    "totalSpend": 18000,
+    "tier": "Platinum",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Роман Михайлов",
+    "phone": "+375000000016",
+    "cardNumber": "9016",
+    "bonusBalance": 2500,
+    "totalSpend": 24999.99,
+    "tier": "Platinum",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Полина Васильева",
+    "phone": "+375000000017",
+    "cardNumber": "9017",
+    "bonusBalance": 3000,
+    "totalSpend": 25000,
+    "tier": "Premium",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Андрей Козлов",
+    "phone": "+375000000018",
+    "cardNumber": "9018",
+    "bonusBalance": 3500,
+    "totalSpend": 30000,
+    "tier": "Premium",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Юлия Смирнова",
+    "phone": "+375000000019",
+    "cardNumber": "9019",
+    "bonusBalance": 4200,
+    "totalSpend": 42000,
+    "tier": "Premium",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  },
+  {
+    "name": "Егор Антонов",
+    "phone": "+375000000020",
+    "cardNumber": "9020",
+    "bonusBalance": 5000,
+    "totalSpend": 50000,
+    "tier": "Premium",
+    "bonusTransactions": [],
+    "purchaseHistory": []
+  }
+]
