@@ -88,16 +88,6 @@ React/Vite. PostgreSQL/EJS оставлен как отдельная учебн
 MongoDB; сервер также проверяет уникальность `receiptId` при конкурентных
 повторных запросах.
 
-## Проверки
-
-Из каталога `Project`:
-
-```sh
-npm test
-npm --prefix frontend run build
-npm --prefix frontend run lint
-```
-
 ## Чат Socket.IO
 
 MongoDB API обслуживает личный чат на порту `3001`. Socket.IO проверяет JWT,
@@ -123,14 +113,8 @@ MongoDB использует именованный том `mongo_data`. Для 
 Чтобы подключить MongoDB Compass к Compose-базе, используй URI
 `mongodb://<пользователь>:<пароль>@127.0.0.1:27017/loyalty?authSource=admin`.
 Пользователь и пароль берутся из локального `.env` (`MONGO_INITDB_ROOT_USERNAME`
-и `MONGO_INITDB_ROOT_PASSWORD`). Не публикуй URI с паролем.
+и `MONGO_INITDB_ROOT_PASSWORD`).
 
 При ограничениях доступа к Docker Hub настройте доступное зеркало или замените
 базовые образы в Dockerfile/Compose на доступный реестр.
 
-## Отдельная PostgreSQL/EJS реализация
-
-Исходный сервер для учебных заданий сохранён. Для него используются отдельные
-команды `npm run dev:postgres` и `npm run start:postgres`, миграции Sequelize и
-настройки `config/config.json`. Он не используется React-интерфейсом и не
-является источником данных основного MongoDB-приложения.
